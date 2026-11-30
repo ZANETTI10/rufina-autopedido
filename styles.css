@@ -261,3 +261,96 @@ textarea, input[type="text"], .grupo input:not([type]) {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* =========================================================
+   Tema oscuro con la foto de la casa de fondo (como en menupp)
+   ========================================================= */
+:root {
+  --fondo: url("https://dvzwo3mu4ucsq.cloudfront.net/images/restaurants/larufina/others/d076b099-20ef-4d94-a996-5f42c777d4ca.webp");
+  --vidrio: rgba(17, 22, 18, .78);
+  --vidrio-2: rgba(32, 40, 33, .82);
+  --linea: rgba(236, 235, 229, .16);
+  --texto: #ecebe5;
+  --texto-2: #b8baa9;
+}
+body {
+  color: var(--texto);
+  background: #0f130f;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(10,13,10,.55), rgba(10,13,10,.85)), var(--fondo) center / cover no-repeat;
+}
+.shell { background: var(--vidrio); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--texto); }
+@media (min-width: 560px) {
+  body { background: #0f130f; }
+  .shell { border: 1px solid var(--linea); }
+}
+
+/* Inicio: la foto se ve completa arriba */
+.hero { background: var(--fondo) center / cover no-repeat; height: 360px; }
+.hero::after { inset: 0; height: auto; background: linear-gradient(180deg, rgba(12,16,13,.25) 0%, rgba(12,16,13,.35) 55%, rgba(17,22,18,.95) 100%); }
+.mesa-badge { color: var(--texto); }
+.accion { border-color: var(--linea); background: rgba(255,255,255,.04); }
+.accion__t { color: var(--texto); }
+.accion__s { color: var(--texto-2); }
+.accion--main { background: var(--brasa); border-color: var(--brasa); }
+.accion--main .accion__t { color: #fff; }
+.accion--main .accion__s { color: #ffe3d6; }
+.pie { color: var(--texto-2); }
+
+/* Cabecera y carta */
+.top, .tabs { background: rgba(10,13,10,.92); }
+.tab { background: rgba(255,255,255,.06); }
+.tab[aria-selected="true"] { background: var(--texto); color: #141914; }
+.chips { background: rgba(14,18,15,.95); border-bottom-color: var(--linea); }
+.chip { color: var(--texto); border-color: var(--linea); }
+.seccion__head { background: transparent; height: auto; padding: 22px var(--pad) 4px; border-top: 1px solid var(--linea); }
+.seccion__head::after { display: none; }
+.seccion__head h2 { position: static; color: var(--texto); font-size: 28px; }
+.items li + li { border-top-color: var(--linea); }
+.item__n { color: var(--texto); }
+.item__d { color: var(--texto-2); }
+.item__p { color: #f3c9b4; }
+.item__add { border-color: var(--texto); color: var(--texto); }
+.tag { color: #c8d3a8; }
+
+/* Hoja de producto */
+.sheet__panel { background: #151a16; color: var(--texto); }
+.sheet__band { background: #0d110e; }
+.sheet__content h3 { color: var(--texto); }
+.sheet__desc { color: var(--texto-2); }
+.grupo legend, .legend-like { color: var(--texto); }
+.op { background: rgba(255,255,255,.04); border-color: var(--linea); }
+.op:has(input:checked) { background: rgba(212,82,28,.14); border-color: var(--brasa); box-shadow: inset 0 0 0 1px var(--brasa); }
+.op input, .propina input { accent-color: var(--brasa); }
+.op__p { color: var(--texto-2); }
+textarea, .grupo input:not([type]) { background: rgba(255,255,255,.05); border-color: var(--linea); color: var(--texto); }
+.sheet__foot { background: #151a16; border-top-color: var(--linea); }
+.qty { border-color: var(--texto); }
+.qty button, .qty__n { color: var(--texto); }
+.req { background: rgba(212,82,28,.2); color: #ffb08d; }
+.cta { background: var(--texto); color: #141914; }
+.cta--brasa { background: var(--brasa); color: #fff; }
+.cta--linea { background: transparent; color: var(--texto); box-shadow: inset 0 0 0 1.5px var(--texto); }
+
+/* Pedido, estado y cuenta */
+.linea { border-bottom-color: var(--linea); }
+.linea__n { color: var(--texto); text-decoration-color: var(--linea); }
+.linea__mods { color: var(--texto-2); }
+.linea__nota { color: #c8d3a8; }
+.link { color: #f3c9b4; }
+.total, .cuenta__total { color: var(--texto); }
+.aviso { color: var(--texto-2); }
+.vacio p { color: var(--texto); }
+.pedido-card, .cuenta__tabla { background: rgba(255,255,255,.05); border-color: var(--linea); }
+.pedido-card__head h2 { color: var(--texto); }
+.pasos li::before { background: #151a16; }
+.pasos li:not(:last-child)::after { background: var(--linea); }
+.pasos span { color: var(--texto-2); }
+.pasos .hecho { color: #a9bb7c; }
+.pasos .hecho::before { background: #a9bb7c; border-color: #a9bb7c; }
+.pasos .actual { color: #ff9a6c; }
+.resumen { border-top-color: var(--linea); }
+.cuenta__tabla > * + * { border-top-color: var(--linea); }
+.toast { background: #f3efe6; color: #141914; }
