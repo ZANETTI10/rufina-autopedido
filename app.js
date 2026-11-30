@@ -91,7 +91,6 @@ function vInicio() {
 
   return h("section", { class: "inicio" },
     h("div", { class: "hero" },
-      h("img", { class: "hero__bg", src: IMG + "category/1fa76d55-6dcf-4c90-a3c0-2a693ebf44d1.webp", alt: "", onerror: e => e.target.remove() }),
       h("img", { class: "hero__logo", src: IMG + "others/ebefcbbc-0d24-4f23-b50b-86cfe59c3a15.webp", alt: "La Rufina", onerror: e => e.target.replaceWith(h("h1", { class: "hero__fallback" }, "La Rufina")) }),
       h("div", { class: "mesa-badge" }, h("span", {}, "Estás en la mesa"), h("strong", {}, MESA))),
     h("div", { class: "acciones" },
@@ -120,7 +119,6 @@ function vCarta() {
   const secciones = carta.secciones.map(s =>
     h("section", { class: "seccion", id: "sec-" + s.id },
       h("div", { class: "seccion__head" },
-        h("img", { src: s.img, alt: "", loading: "lazy", onerror: e => e.target.remove() }),
         h("h2", {}, s.nombre)),
       h("ul", { class: "items" }, s.items.map(it => {
         const item = ITEMS.get(it.id);
@@ -203,7 +201,7 @@ function abrirItem(item, lineaEditar = null) {
   });
 
   abrirSheet(
-    h("img", { class: "sheet__img", src: item.seccion.img, alt: "", onerror: e => e.target.remove() }),
+    h("div", { class: "sheet__band" }, item.seccion.nombre),
     h("div", { class: "sheet__content" },
       h("h3", { id: "sheet-title" }, item.n),
       h("p", { class: "sheet__desc" }, item.d),
