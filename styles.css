@@ -415,3 +415,16 @@ body::after {
 .toast { background: var(--texto); color: #1d1a16; border-radius: 99px; text-align: center; }
 .qty { border-radius: 99px; border-color: var(--linea); }
 :focus-visible { outline-color: var(--oxido-2); }
+
+/* Acento final: verde oliva del pasto de la foto (sin naranja) */
+:root {
+  --oxido: #6b7445;     /* oliva: botones de acción */
+  --oxido-2: #a3ab78;   /* oliva claro: precios, selección, estados */
+}
+.cta--brasa, .barra { color: #f4efe3; }
+.item__p { color: var(--texto-2); }
+.req { background: rgba(107,116,69,.3); color: #d6dbb4; }
+.error, .grupo--falta legend { color: #e6c9a0; }
+.grupo--falta .op { border-color: #e6c9a0; }
+.pasos .hecho, .tag, .linea__nota { color: var(--texto-2); }
+.pasos .hecho::before { background: var(--texto-2); border-color: var(--texto-2); }
