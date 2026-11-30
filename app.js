@@ -91,7 +91,7 @@ function vInicio() {
 
   return h("section", { class: "inicio" },
     h("div", { class: "hero" },
-      h("img", { class: "hero__bg", src: IMG + "cf668aa2-36a2-4046-bc41-b8fa1032c067.webp", alt: "", onerror: e => e.target.remove() }),
+      h("img", { class: "hero__bg", src: IMG + "category/1fa76d55-6dcf-4c90-a3c0-2a693ebf44d1.webp", alt: "", onerror: e => e.target.remove() }),
       h("img", { class: "hero__logo", src: IMG + "others/ebefcbbc-0d24-4f23-b50b-86cfe59c3a15.webp", alt: "La Rufina", onerror: e => e.target.replaceWith(h("h1", { class: "hero__fallback" }, "La Rufina")) }),
       h("div", { class: "mesa-badge" }, h("span", {}, "Estás en la mesa"), h("strong", {}, MESA))),
     h("div", { class: "acciones" },
