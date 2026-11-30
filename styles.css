@@ -428,3 +428,4 @@ body::after {
 .grupo--falta .op { border-color: #e6c9a0; }
 .pasos .hecho, .tag, .linea__nota { color: var(--texto-2); }
 .pasos .hecho::before { background: var(--texto-2); border-color: var(--texto-2); }
+.op:has(input:checked) { background: rgba(107,116,69,.28); border-color: var(--oxido-2); box-shadow: inset 0 0 0 1px var(--oxido-2); }
