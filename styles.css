@@ -429,3 +429,5 @@ body::after {
 .pasos .hecho, .tag, .linea__nota { color: var(--texto-2); }
 .pasos .hecho::before { background: var(--texto-2); border-color: var(--texto-2); }
 .op:has(input:checked) { background: rgba(107,116,69,.28); border-color: var(--oxido-2); box-shadow: inset 0 0 0 1px var(--oxido-2); }
+.sheet__total { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--texto-2); padding: 0 4px 2px; }
+.sheet__total strong { font: 700 20px/1 var(--slab); color: var(--texto); }

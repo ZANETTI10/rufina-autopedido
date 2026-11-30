@@ -143,12 +143,19 @@ function abrirItem(item, lineaEditar = null) {
   let nota = lineaEditar ? lineaEditar.nota : "";
 
   const btnAgregar = h("button", { class: "cta" });
+  const resumenTotal = h("strong", {});
+  const resumenTxt = h("span", {});
   const errores = h("p", { class: "error", role: "alert" });
 
   const faltantes = () => (item.mods || []).filter(g => g.obligatorio && !(sel[g.id] || []).length);
   const actualizar = () => {
     btnAgregar.textContent = (lineaEditar ? "Guardar " : "Agregar ") + cop(precioUnitario(item, sel) * qty);
     btnAgregar.classList.toggle("cta--off", faltantes().length > 0);
+    // Total del pedido mientras se escoge: lo que ya hay + este plato (si se edita, reemplaza la línea)
+    const base = totalCarrito() - (lineaEditar ? lineaEditar.unit * lineaEditar.qty : 0);
+    const nuevo = base + precioUnitario(item, sel) * qty;
+    resumenTxt.textContent = state.carrito.length ? "Tu pedido con este plato" : "Tu pedido";
+    resumenTotal.textContent = cop(nuevo);
   };
 
   const grupos = (item.mods || []).map(g => {
@@ -211,6 +218,7 @@ function abrirItem(item, lineaEditar = null) {
         textarea),
       errores),
     h("div", { class: "sheet__foot" },
+      h("div", { class: "sheet__total", "aria-live": "polite" }, resumenTxt, resumenTotal),
       h("div", { class: "qty" },
         h("button", { "aria-label": "Quitar uno", onclick: () => setQty(qty - 1) }, "−"),
         qtyOut,
